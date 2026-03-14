@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - SPVP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Primary Colors */
+            --primary: #0D7377;      /* Deep Teal */
+            --primary-light: #14919B; /* Lighter Teal */
+            --secondary: #FF6B6B;    /* Warm Coral */
+            --accent: #F4D03F;       /* Soft Gold */
+            
+            /* Neutral Foundation */
+            --dark-text: #2C3E50;    /* Charcoal */
+            --body-text: #5D6D7E;    /* Slate Gray */
+            --light-bg: #F8F9FA;     /* Off-White */
+            --white: #FFFFFF;        /* Pure White */
+            --border: #E5E8E8;       /* Light Gray */
+            
+            /* Semantic Colors */
+            --success: #27AE60;      /* Emerald Green */
+            --danger: #E74C3C;       /* Soft Red */
+            --info: #3498DB;         /* Steel Blue */
+            --warning: #F39C12;      /* Amber */
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, #0D7377 0%, #14919B 100%);
+            --gradient-secondary: linear-gradient(90deg, #FF6B6B 0%, #FF8E53 100%);
+            --gradient-success: linear-gradient(180deg, #27AE60 0%, #2ECC71 100%);
+        }
+        
+        body {
+            background: var(--light-bg);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: var(--white);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 32px 0 rgba(13, 115, 119, 0.1);
+        }
+        .btn-glow {
+            background: var(--gradient-secondary);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px 0 rgba(255, 107, 107, 0.3);
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            width: 100%;
+        }
+        .btn-glow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px 0 rgba(255, 107, 107, 0.4);
+        }
+        .input-field {
+            background: var(--white);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 16px;
+            width: 100%;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            color: var(--dark-text);
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(13, 115, 119, 0.1);
+        }
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .alert-success {
+            background: rgba(39, 174, 96, 0.1);
+            border: 1px solid rgba(39, 174, 96, 0.3);
+            color: var(--success);
+        }
+        .alert-error {
+            background: rgba(231, 76, 60, 0.1);
+            border: 1px solid rgba(231, 76, 60, 0.3);
+            color: var(--danger);
+        }
+        .alert-info {
+            background: rgba(52, 152, 219, 0.1);
+            border: 1px solid rgba(52, 152, 219, 0.3);
+            color: var(--info);
+        }
+        .text-gray-800 {
+            color: var(--dark-text);
+        }
+        .text-gray-700 {
+            color: var(--dark-text);
+        }
+        .text-gray-600 {
+            color: var(--body-text);
+        }
+        .text-gray-500 {
+            color: var(--body-text);
+        }
+        .strength-weak {
+            color: var(--danger);
+        }
+        .strength-fair {
+            color: var(--warning);
+        }
+        .strength-good {
+            color: var(--info);
+        }
+        .strength-strong {
+            color: var(--success);
+        }
+        .bg-red-50 {
+            background: rgba(231, 76, 60, 0.1);
+        }
+        .bg-yellow-50 {
+            background: rgba(243, 156, 18, 0.1);
+        }
+        .bg-blue-50 {
+            background: rgba(52, 152, 219, 0.1);
+        }
+        .bg-green-50 {
+            background: rgba(39, 174, 96, 0.1);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4">
+    <div class="glass-card p-8 w-full max-w-md">
+        <!-- Logo and Title -->
+        <div class="text-center mb-8">
+            <div class="mb-4">
+                <i class="fas fa-home text-5xl text-purple-600"></i>
+            </div>
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Create Account</h1>
+            <p class="text-gray-600">Join SPVP to predict property values</p>
+        </div>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="mb-4 p-4 rounded-lg {% if category == 'error' %}bg-red-100 text-red-700{% else %}bg-green-100 text-green-700{% endif %}">
+                        <div class="flex items-center">
+                            <i class="fas {% if category == 'error' %}fa-exclamation-circle{% else %}fa-check-circle{% endif %} mr-2"></i>
+                            {{ message }}
+                        </div>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Registration Form -->
+        <form method="POST" action="{{ url_for('register') }}">
+            {{ form.hidden_tag() }}
+            
+            <div class="mb-4">
+                <label class="block text-gray-700 font-medium mb-2">
+                    <i class="fas fa-user mr-2"></i>Username
+                </label>
+                {{ form.username(class="input-field", placeholder="Choose a username") }}
+                {% if form.username.errors %}
+                    <div class="mt-1 text-red-600 text-sm">
+                        {% for error in form.username.errors %}
+                            <i class="fas fa-exclamation-triangle mr-1"></i>{{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-gray-700 font-medium mb-2">
+                    <i class="fas fa-envelope mr-2"></i>Email
+                </label>
+                {{ form.email(class="input-field", placeholder="Enter your email") }}
+                {% if form.email.errors %}
+                    <div class="mt-1 text-red-600 text-sm">
+                        {% for error in form.email.errors %}
+                            <i class="fas fa-exclamation-triangle mr-1"></i>{{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-gray-700 font-medium mb-2">
+                    <i class="fas fa-lock mr-2"></i>Password
+                </label>
+                {{ form.password(class="input-field", placeholder="Create a password", type="password") }}
+                {% if form.password.errors %}
+                    <div class="mt-1 text-red-600 text-sm">
+                        {% for error in form.password.errors %}
+                            <i class="fas fa-exclamation-triangle mr-1"></i>{{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-gray-700 font-medium mb-2">
+                    <i class="fas fa-lock mr-2"></i>Confirm Password
+                </label>
+                {{ form.confirm_password(class="input-field", placeholder="Confirm your password", type="password") }}
+                {% if form.confirm_password.errors %}
+                    <div class="mt-1 text-red-600 text-sm">
+                        {% for error in form.confirm_password.errors %}
+                            <i class="fas fa-exclamation-triangle mr-1"></i>{{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="mb-6">
+                <button type="submit" class="btn-glow w-full">
+                    <i class="fas fa-user-plus mr-2"></i>Create Account
+                </button>
+            </div>
+        </form>
+
+        <!-- Login Link -->
+        <div class="text-center">
+            <p class="text-gray-600">
+                Already have an account? 
+                <a href="{{ url_for('login') }}" class="text-purple-600 hover:text-purple-700 font-medium">
+                    Login here
+                </a>
+            </p>
+        </div>
+
+        <!-- Password Requirements -->
+        <div class="mt-6 p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+            <h3 class="text-sm font-semibold text-yellow-800 mb-2">
+                <i class="fas fa-shield-alt mr-2"></i>Password Requirements
+            </h3>
+            <ul class="text-xs text-yellow-700 space-y-1">
+                <li><i class="fas fa-check mr-1"></i>At least 6 characters long</li>
+                <li><i class="fas fa-check mr-1"></i>Contains letters and numbers</li>
+                <li><i class="fas fa-check mr-1"></i>Not easily guessable</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Password strength indicator
+        document.addEventListener('DOMContentLoaded', function() {
+            const passwordInput = document.querySelector('input[name="password"]');
+            const confirmInput = document.querySelector('input[name="confirm_password"]');
+            
+            if (passwordInput) {
+                passwordInput.addEventListener('input', function() {
+                    const password = this.value;
+                    const strength = checkPasswordStrength(password);
+                    updatePasswordStrength(strength);
+                });
+            }
+            
+            if (confirmInput) {
+                confirmInput.addEventListener('input', function() {
+                    const password = passwordInput.value;
+                    const confirm = this.value;
+                    
+                    if (password && confirm) {
+                        if (password === confirm) {
+                            this.style.borderColor = '#10b981';
+                        } else {
+                            this.style.borderColor = '#ef4444';
+                        }
+                    }
+                });
+            }
+            
+            function checkPasswordStrength(password) {
+                let strength = 0;
+                if (password.length >= 6) strength++;
+                if (password.length >= 10) strength++;
+                if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
+                if (/\d/.test(password)) strength++;
+                if (/[^a-zA-Z\d]/.test(password)) strength++;
+                return strength;
+            }
+            
+            function updatePasswordStrength(strength) {
+                const colors = ['#ef4444', '#f59e0b', '#eab308', '#84cc16', '#10b981'];
+                const labels = ['Very Weak', 'Weak', 'Fair', 'Good', 'Strong'];
+                
+                // You could add a visual indicator here if needed
+            }
+        });
+    </script>
+</body>
+</html>
